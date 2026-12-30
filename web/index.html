@@ -10,7 +10,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-</head>
+<style>
+:root{--ink:#28221e;--muted:#655e57;--line:#34261925;--blue:#ba492c;color-scheme:light}
+body{background:#f8f4ea;color:var(--ink)}
+.topbar{height:72px}.brand-mark{background:#df643d;color:white;border-radius:50%;box-shadow:none}
+nav,.text-link,.compat,.eyebrow,.footer,.footer .brand{color:#554b42}
+nav a:hover,.text-link:hover,.footer>a:last-child:hover{color:#aa381a}
+.button{border-radius:50px;background:#28221e;color:#fffaf0;box-shadow:none}
+.hero{gap:5%;grid-template-columns:.85fr 1.15fr;padding-block:74px;min-height:600px}
+h1{font-size:clamp(64px,6.8vw,100px);line-height:.91}h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#ad4227}
+.lead{color:#62584d;max-width:400px}.pulse{background:#bd502e;box-shadow:none}
+.hero-preview{isolation:isolate;overflow:hidden;aspect-ratio:1.19;display:grid;align-items:center;padding:8%;transform:none;border:none;border-radius:48% 48% 24px 24px / 32% 32% 24px 24px;background:repeating-radial-gradient(ellipse at 82% 13%,transparent 0 25px,#fff3 26px 27px,transparent 28px 46px),linear-gradient(150deg,#ffcb91,#f08160 50%,#a86895);box-shadow:none}
+.hero-preview img{transform:perspective(900px) rotateY(-10deg) rotateZ(-4deg);border:5px solid #352c32;border-radius:12px;box-shadow:6px 17px 22px #5b292a50}
+.island,.switches{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;z-index:3;white-space:nowrap}
+.island{top:10%;gap:13px;padding:10px 18px;background:#201d22;color:#fff;border-radius:30px;box-shadow:0 6px 18px #53232240;font-size:14px}
+.disc{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#251912 10%,#ffd394 12% 25%,#d05f39 27% 45%,#bf502e 50%)}.wave{color:#ffbe89}
+[data-mode="Pesan"] .disc{border-radius:6px;background:#88bfa3}[data-mode="Baterai"] .disc{height:12px;border:2px solid #fff;background:#82bd7c;border-radius:3px}
+.switches{bottom:4%;border-radius:28px;padding:4px;background:#fff7eae8;gap:2px}.switches button{border:0;background:transparent;border-radius:20px;padding:6px 13px;cursor:pointer;color:#47342b;font-size:13px}.switches [aria-pressed=true]{background:#342822;color:white}
+.feature-section{background:#ece6d9}.section-head{text-align:left;margin-left:0}.feature-card{background:#faf7ee;border:none;border-radius:20px}.feature-card:nth-child(2){background:#e6ecd6}.feature-card:nth-child(3){background:#f4d8c5}.feature-card p,.character-caption,.character{color:#564c43}.feature-icon{background:#fff9;color:#493b31}.character.selected{color:#933f27}.character.selected .avatar{border-color:#b7593a;box-shadow:0 0 0 4px #dc865037}.avatar{background:#e6ddcd}.download-band{background:#344439;color:#fffaed}.download-band p,.download-band .release-note,.download-band .eyebrow{color:#e1e5d7}.button-light{background:#fff4df;color:#24392c}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:40px}.hero-preview{width:min(100%,650px);padding:8%;margin:auto}.lead{margin:auto}}
+@media(max-width:600px){.hero{padding-block:48px}.hero-preview{aspect-ratio:1.12}.hero h1{font-size:clamp(58px,15vw,80px)}.island{top:8%}}
+</style></head>
 <body>
   <header class="topbar wrap">
     <a class="brand" href="#home"><span class="brand-mark">L</span><span>Piko <i>×</i> Lentera</span></a>
@@ -23,22 +43,23 @@
   <main id="home">
     <section class="hero wrap">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> Desktop Windows, lebih personal</div>
-        <h1>Semua yang kamu perlu,<br><em>dekat denganmu.</em></h1>
-        <p class="lead">Dynamic Bar dan Dock Lentera menyatukan musik, notifikasi, kontrol, widget, dan aplikasi di desktop Windows. Pilih karakter Piko sebagai teman visualmu.</p>
-        <div class="hero-actions"><a class="button" href="#unduh">Lihat unduhan <span aria-hidden="true">↓</span></a><a class="text-link" href="#fitur">Jelajahi fitur <span aria-hidden="true">→</span></a></div>
+        <div class="eyebrow"><span class="pulse"></span> Lentera untuk Windows</div>
+        <h1>Desktopmu,<br><em>lebih hidup.</em></h1>
+        <p class="lead">Lihat lagu yang sedang diputar, intip pesan masuk, dan buka aplikasi favoritmu lewat satu dock.</p>
+        <div class="hero-actions"><a class="button" href="#unduh">Unduh Lentera <span aria-hidden="true">↓</span></a><a class="text-link" href="#fitur">Jelajahi fitur <span aria-hidden="true">→</span></a></div>
         <div class="compat"><span>Windows 10 / 11</span><b>·</b><span>Gratis</span><b>·</b><span>Tanpa akun</span></div>
       </div>
       <div class="hero-preview">
         <div class="preview-glow"></div>
         <img id="product-shot" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Tampilan desktop Lentera dengan Dynamic Bar, widget, dan Dock" width="1280" height="800">
-        <div class="preview-tag"><span class="mini-dot"></span> Dynamic Bar Lentera</div>
+        <div class="island"><span class="disc" aria-hidden="true"></span><span id="demo-label" aria-live="polite">Sedang diputar</span><span class="wave" aria-hidden="true">▂▅▇▃</span></div>
+        <div class="switches" aria-label="Pratinjau Dynamic Bar"><button aria-pressed="true" data-preview="Sedang diputar">Musik</button><button aria-pressed="false" data-preview="Pesan baru masuk">Pesan</button><button aria-pressed="false" data-preview="Baterai · 90%">Baterai</button></div>
       </div>
     </section>
 
     <section class="feature-section" id="fitur">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow">SATU SISTEM DESKTOP</div><h2>Dynamic Bar tetap milik Lentera.</h2><p>Karakter Piko hadir sebagai ikon pendamping. Dock, panel, dan fitur desktop berjalan lewat sistem Lentera.</p></div>
+        <div class="section-head"><div class="eyebrow">Fitur Lentera</div><h2>Di ujung kursor.</h2><p></p></div>
         <div class="feature-grid">
           <article class="feature-card"><div class="feature-icon icon-blue">▰</div><h3>Dynamic Bar</h3><p>Musik, cuaca, baterai, waktu, dan aktivitas pilihanmu dalam panel yang ringkas.</p></article>
           <article class="feature-card"><div class="feature-icon icon-violet">⌘</div><h3>Dock yang bisa diatur</h3><p>Sematkan aplikasi dan widget, pindahkan urutannya, lalu atur posisi serta sembunyi otomatis.</p></article>
@@ -48,7 +69,7 @@
     </section>
 
     <section class="characters wrap" id="karakter">
-      <div class="character-copy"><div class="eyebrow">PILIH TEMAN VISUAL</div><h2>Karakter Piko,<br>ikon Lentera.</h2><p>Ambil karakter dari Piko sebagai ikon pendamping. Fitur dan cara kerja tetap menggunakan Dynamic Bar Lentera.</p><div class="character-note"><span class="note-mark">✦</span><span><strong>Karakter saja.</strong><br>Fitur Piko yang lain tidak disertakan.</span></div></div>
+      <div class="character-copy"><div class="eyebrow">PILIH TEMAN VISUAL</div><h2>Karakter Piko,<br>ikon Lentera.</h2><p>Klik karakter untuk melihat pilihan ikon pendamping.</p></div>
       <div class="character-grid" aria-label="Karakter Piko">
         <button class="character selected" data-name="Bara" type="button" aria-pressed="true"><span class="avatar"><img src="https://carlos-island-piko-4dwt0pn73-carlozzz-s-projects.vercel.app/Bara.webp" alt="" loading="lazy"></span><span>Bara</span></button>
         <button class="character" data-name="Embun" type="button" aria-pressed="false"><span class="avatar"><img src="https://carlos-island-piko-4dwt0pn73-carlozzz-s-projects.vercel.app/Embun.webp" alt="" loading="lazy"></span><span>Embun</span></button>
@@ -63,6 +84,15 @@
   </main>
   <footer class="wrap footer"><a class="brand" href="#home"><span class="brand-mark">L</span><span>Piko <i>×</i> Lentera</span></a><span>Karakter Piko. Dynamic Bar Lentera.</span><a href="#home">Kembali ke atas ↑</a></footer>
   <script src="site.js" defer></script>
-</body>
+<script>
+const previews = document.querySelectorAll('[data-preview]');
+for (const button of previews) {
+  button.addEventListener('click', () => {
+    for (const item of previews) item.setAttribute('aria-pressed', String(item === button));
+    document.querySelector('#demo-label').textContent = button.dataset.preview;
+    document.querySelector('.hero-preview').dataset.mode = button.textContent;
+  });
+}
+</script></body>
 </html>
 
